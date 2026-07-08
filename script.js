@@ -1,3 +1,11 @@
+const display = document.querySelector('#display');
+const buttons = document.querySelector('#buttons');
+
+buttons.addEventListener('click', (e) => {
+    if ( e.target.tagName !== `BUTTON`) {return };
+    const value = e.target.textContent;
+    showDisplay(value);
+})
 
 function add(num1, num2){
     return num1 + num2;
@@ -15,6 +23,10 @@ function divide(num1, num2){
         throw new Error("Undefined");
     }
     return num1 / num2;
+}
+
+function showDisplay(value){
+    display.textContent += value;
 }
 
 function operate(operator, num1, num2){
