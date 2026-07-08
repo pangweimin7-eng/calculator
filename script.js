@@ -2,10 +2,17 @@ const display = document.querySelector('#display');
 const buttons = document.querySelector('#buttons');
 
 buttons.addEventListener('click', (e) => {
-    if ( e.target.tagName !== `BUTTON`) {return };
+    if ( e.target.tagName !== `BUTTON`) return;
+    if (e.target.id === 'clear') {
+        clear(); 
+        return;
+    }
+    
     const value = e.target.textContent;
     showDisplay(value);
 })
+
+
 
 function add(num1, num2){
     return num1 + num2;
@@ -25,8 +32,13 @@ function divide(num1, num2){
     return num1 / num2;
 }
 
+function clear(){
+    display.textContent = "";
+}
+
 function showDisplay(value){
     display.textContent += value;
+    console.log(display);
 }
 
 function operate(operator, num1, num2){
