@@ -9,10 +9,6 @@ buttons.addEventListener('click', (e) => {
 })
 
 
-
-
-
-
 function handleInput(value){
     if (value === ' = '){
         let arr = display.textContent.split(' ');
@@ -20,8 +16,8 @@ function handleInput(value){
         let num2 = arr[2];
         let operator = arr[1];
         let res = operate(operator, num1, num2);
-
-        res = res.toFixed(2); // Converts to string with 2 d.p.
+        
+        res = handleDecimals(res);
         arr.splice(0,3,res);
         display.textContent = arr.join(" ");
 
@@ -32,10 +28,36 @@ function handleInput(value){
     }
 }
 
+function handleDecimals(num){
+    if (num % 1 === 0){
+        return num;
+    }
+
+    let dp = precision(num);
+    if (dp > 3){
+        return num.toFixed(3);
+    } 
+    return num;
+}
+
+function precision(a){
+    if (!isFinite(a)) return 0; 
+    let e = 1; 
+    let p = 0; 
+    
+    while (Math.round(a * e) / e !== a) { e *= 10; p++ }
+    return p;
+}
+
+function typeCheck(num){
+    if (typeof(num) == Integer) {
+
+    }
+}
 
 function operate(operator, num1, num2){
-    num1 = parseInt(num1);
-    num2 = parseInt(num2);
+    num1 = parseFloat(num1);
+    num2 = parseFloat(num2);
     if (operator === "+"){
         return add(num1, num2);
     } else if (operator === "-"){
