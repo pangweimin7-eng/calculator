@@ -1,3 +1,7 @@
+/* TODO: 
+    - Only runs an operation when supplied with two numbers and an operator by the user
+    - When result is displayed, pressing a new digit should clear the result and start a new calculation
+*/
 const display = document.querySelector('#display');
 const buttons = document.querySelector('#buttons');
 
@@ -21,7 +25,6 @@ function handleInput(value){
             display.textContent = "ERROR";
             return;
         }
-        console.log('HI');
 
         res = handleDecimals(res);
         arr.splice(0,3,res);
