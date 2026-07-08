@@ -16,7 +16,13 @@ function handleInput(value){
         let num2 = arr[2];
         let operator = arr[1];
         let res = operate(operator, num1, num2);
-        
+
+        if (Number.isNaN(res)) {
+            display.textContent = "ERROR";
+            return;
+        }
+        console.log('HI');
+
         res = handleDecimals(res);
         arr.splice(0,3,res);
         display.textContent = arr.join(" ");
@@ -29,14 +35,11 @@ function handleInput(value){
 }
 
 function handleDecimals(num){
-    if (num % 1 === 0){
-        return num;
-    }
+    if (num % 1 === 0) return num;
 
     let dp = precision(num);
-    if (dp > 3){
-        return num.toFixed(3);
-    } 
+    if (dp > 3) return num.toFixed(3);
+    
     return num;
 }
 
@@ -44,15 +47,9 @@ function precision(a){
     if (!isFinite(a)) return 0; 
     let e = 1; 
     let p = 0; 
-    
-    while (Math.round(a * e) / e !== a) { e *= 10; p++ }
+
+    while (Math.round(a * e) / e !== a) { e *= 10; p++ };
     return p;
-}
-
-function typeCheck(num){
-    if (typeof(num) == Integer) {
-
-    }
 }
 
 function operate(operator, num1, num2){
