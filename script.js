@@ -1,7 +1,7 @@
-/* TODO: 
-    - Only runs an operation when supplied with two numbers and an operator by the user
-    - When result is displayed, pressing a new digit should clear the result and start a new calculation
-*/
+
+// TODO:    #1 - Only runs an operation when supplied with two numbers and an operator by the user
+// TODO:    #2 - When result is displayed, pressing a new digit should clear the result and start a new calculation
+
 const display = document.querySelector('#display');
 const buttons = document.querySelector('#buttons');
 
@@ -19,7 +19,12 @@ function handleInput(value){
         let num1 = arr[0];
         let num2 = arr[2];
         let operator = arr[1];
+        // ? Maybe a function here to check for Todo #1
+        // implementation: check if operator is an operator
         let res = operate(operator, num1, num2);
+        // ? Maybe initialise var res outside. and check on res: 
+        // - if it has a value, then if the digits is pressed, clear it. 
+        // - else if is an operator, continue as normal.
 
         if (Number.isNaN(res)) {
             display.textContent = "ERROR";
