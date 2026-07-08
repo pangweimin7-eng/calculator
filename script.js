@@ -3,13 +3,9 @@ const buttons = document.querySelector('#buttons');
 
 buttons.addEventListener('click', (e) => {
     if ( e.target.tagName !== `BUTTON`) return;
-    if (e.target.id === 'clear') {
-        clear(); 
-        return;
-    }
-    
+
     const value = e.target.textContent;
-    showDisplay(value);
+    handleInput(value);
 })
 
 
@@ -36,9 +32,19 @@ function clear(){
     display.textContent = "";
 }
 
+function handleInput(value){
+    if (value === ' = '){
+        console.log('=');
+    } else if (value === ' AC '){
+        clear();
+    } else {
+        showDisplay(value);
+    }
+}
+
 function showDisplay(value){
     display.textContent += value;
-    console.log(display);
+   
 }
 
 function operate(operator, num1, num2){
