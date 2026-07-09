@@ -23,9 +23,9 @@ function handleInput(value){
         inputArr.push(value);
 
     } else if (value === ' = ') {
-        inputArr = converToPostFix(inputArr);
-        console.log(inputArr);
-        
+        inputArr = convertToPostFix(inputArr); 
+        inputArr = calculate(inputArr);
+
 
     } else if (value === ' AC '){
         clear();
@@ -77,8 +77,6 @@ function precision(a){
 }
 
 function operate(operator, num1, num2){
-    num1 = parseFloat(num1);
-    num2 = parseFloat(num2);
     if (operator === "+"){
         return add(num1, num2);
     } else if (operator === "-"){
@@ -115,7 +113,8 @@ function clear(){
 function convertToPostFix(arr){
     let stack = [];
     let res = [];
-
+    arr = arr.join('').split(' ');
+    
     for (let i = 0 ; i < arr.length ; i++){
         let c = arr[i];
 
@@ -135,7 +134,6 @@ function convertToPostFix(arr){
     while (stack.length > 0){
         res.push(stack.pop());
     }
-
     return res;
 }
 
@@ -143,4 +141,20 @@ function prec(c){
     if (c === ' / ' || c === ' * ') return 2; 
     else if (c === ' + ' || c === ' - ') return 1;
     else return -1
+}
+
+function calculate(arr){
+    let stack = [];
+    for (let token of arr){
+        if (!isNaN(token)){
+            stack.push(parseFloat(token));
+        } else {
+            let val1 = stack.pop();
+            let val2 = stack.pop();
+
+            stack.push(operate(token, val2, val1));
+        }
+    }
+    return stack;
+
 }
