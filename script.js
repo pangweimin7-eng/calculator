@@ -21,10 +21,15 @@ function handleInput(value){
     if (isOperator(value)) {
         if (isOperator(inputArr[inputArr.length - 1])) inputArr.pop(); // does not allow consecutive operators
         inputArr.push(value);
+
     } else if (value === ' = ') {
-        operate()
+        inputArr = converToPostFix(inputArr);
+        console.log(inputArr);
+        
+
     } else if (value === ' AC '){
         clear();
+
     } else if (isZero(value)){
         // 1. 00 -> 0
         // 2. 0010 -> 10
@@ -42,18 +47,6 @@ function handleInput(value){
     console.log(inputArr);
 
     updateDisplay();
-
-    
-
-      /*   // ? Maybe a function here to check for Todo #1
-        // implementation: check if operator is an operator
-
-        let res = operate(operator, num1, num2);
-
-        // ? Maybe initialise var res outside. and check on res: 
-        // - if it has a value, then if the digits is pressed, clear it. 
-        // - else if is an operator, continue as normal.
-*/
 }
 
 function isOperator(value){
@@ -100,7 +93,6 @@ function operate(operator, num1, num2){
 function add(num1, num2){
     return num1 + num2;
 }
-
 function subtract(num1, num2){
     return num1 - num2;
 }
@@ -118,4 +110,37 @@ function divide(num1, num2){
 
 function clear(){
     inputArr = ["0"];
+}
+
+function convertToPostFix(arr){
+    let stack = [];
+    let res = [];
+
+    for (let i = 0 ; i < arr.length ; i++){
+        let c = arr[i];
+
+        if (c >= '0' && c <= '9'){
+            res.push(c);
+        } else {
+            while (stack.length > 0 && 
+                  (prec(stack[stack.length - 1]) === prec(c) ||
+                   prec(stack[stack.length - 1]) > prec(c))){
+
+                    res.push(stack.pop());
+            }
+            stack.push(c);
+        }
+    }
+
+    while (stack.length > 0){
+        res.push(stack.pop());
+    }
+
+    return res;
+}
+
+function prec(c){
+    if (c === ' / ' || c === ' * ') return 2; 
+    else if (c === ' + ' || c === ' - ') return 1;
+    else return -1
 }
