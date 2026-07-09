@@ -1,5 +1,5 @@
 
-// TODO:    #1 - Only runs an operation when supplied with two numbers and an operator by the user
+
 // TODO:    #2 - When result is displayed, pressing a new digit should clear the result and start a new calculation
 // TODO:    #3 - Evaluate the entire expression all at once. Tailing operators are ignored;
 const display = document.querySelector('#display');
@@ -18,8 +18,8 @@ function updateDisplay(){
 }
 
 function handleInput(value){
-    if (isOperator(value)) {
-        if (isOperator(inputArr[inputArr.length - 1])) inputArr.pop(); // does not allow consecutive operators
+    if (isNaN(value) && value !== " = ") {
+        if (isNaN(inputArr[inputArr.length - 1])) inputArr.pop(); // does not allow consecutive operators
         inputArr.push(value);
 
     } else if (value === ' = ') {
@@ -34,7 +34,7 @@ function handleInput(value){
         // 1. 00 -> 0
         // 2. 0010 -> 10
         // 3. 100 -> 100
-        if (isOperator(inputArr[inputArr.length - 1])) return;
+        if (isNaN(inputArr[inputArr.length - 1])) return;
         if (inputArr[0] === "0" && inputArr.length === 1) return;
         inputArr.push(value);
 
