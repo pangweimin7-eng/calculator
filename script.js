@@ -18,16 +18,18 @@ function updateDisplay(){
 }
 
 function handleInput(value){
-    if (isNaN(value) && value !== " = ") {
+    if (isNaN(value) && value !== "=" && value !== 'C') {
         if (isNaN(inputArr[inputArr.length - 1])) inputArr.pop(); // does not allow consecutive operators
         inputArr.push(value);
 
-    } else if (value === ' = ') {
+    } else if (value === '=') {
         inputArr = convertToPostFix(inputArr); 
+        console.log(inputArr);
         inputArr = calculate(inputArr);
+        console.log(inputArr);
 
 
-    } else if (value === ' AC '){
+    } else if (value === 'C'){
         clear();
 
     } else if (isZero(value)){
@@ -43,15 +45,7 @@ function handleInput(value){
         inputArr.push(value);
     }
 
-
-    console.log(inputArr);
-
     updateDisplay();
-}
-
-function isOperator(value){
-    if (value === ' + '|| value === ' - ' || value === ' / '    || value === ' * ')  return true;
-    return false;
 }
 
 function isZero(value){
@@ -100,7 +94,7 @@ function multiply(num1, num2){
 
 function divide(num1, num2){
     if (num2 === 0){
-        display.textContent = "Undefined";
+        inputArr = ["Undefined"];
         throw new Error("Undefined");
     }
     return num1 / num2;
@@ -111,35 +105,44 @@ function clear(){
 }
 
 function convertToPostFix(arr){
+    let tokens = [];
+    let currentNum = '';
+
+    for (let item of arr){
+        if (!isNaN(item)){
+            currentNum += item;
+        } else {
+            if (currentNum) {tokens.push(currentNum); currentNum = '';}
+            tokens.push(item);
+        }
+    }
+    if (currentNum) tokens.push(currentNum);
+
     let stack = [];
     let res = [];
-    arr = arr.join('').split(' ');
+   
     
     for (let i = 0 ; i < arr.length ; i++){
         let c = arr[i];
 
-        if (c >= '0' && c <= '9'){
+        if (!isNaN(c)){
             res.push(c);
         } else {
             while (stack.length > 0 && 
-                  (prec(stack[stack.length - 1]) === prec(c) ||
-                   prec(stack[stack.length - 1]) > prec(c))){
-
+                   prec(stack[stack.length - 1]) >= prec(c)){
                     res.push(stack.pop());
             }
             stack.push(c);
         }
     }
 
-    while (stack.length > 0){
-        res.push(stack.pop());
-    }
+    while (stack.length > 0) res.push(stack.pop()); 
     return res;
 }
 
 function prec(c){
-    if (c === ' / ' || c === ' * ') return 2; 
-    else if (c === ' + ' || c === ' - ') return 1;
+    if (c === '/' || c === '*') return 2; 
+    else if (c === '+' || c === '-') return 1;
     else return -1
 }
 
