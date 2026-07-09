@@ -4,6 +4,7 @@
 // TODO:    #3 - Evaluate the entire expression all at once. Tailing operators are ignored;
 const display = document.querySelector('#display');
 const buttons = document.querySelector('#buttons');
+let inputArr = [];
 
 buttons.addEventListener('click', (e) => {
     if ( e.target.tagName !== `BUTTON`) return;
@@ -12,15 +13,29 @@ buttons.addEventListener('click', (e) => {
     handleInput(value);
 })
 
+function updateDisplay(){
+    display.textContent = inputArr.join('');
+}
 
 function handleInput(value){
-    if (value === ' = '){
-        let arr = display.textContent.split(' ');
-        let num1 = arr[0];
-        let num2 = arr[2];
-        let operator = arr[1];
 
-        // ? Maybe a function here to check for Todo #1
+    if (isOperator(value)) {
+        if (isOperator(inputArr[inputArr.length - 1])) inputArr.pop(); 
+        inputArr.push(value);
+    } else if (value === ' = ') {
+        operate()
+    } else if (value === ' AC '){
+        clear();
+    } else {
+        inputArr.push(value);
+    }
+    console.log(inputArr);
+
+    updateDisplay();
+
+    
+
+      /*   // ? Maybe a function here to check for Todo #1
         // implementation: check if operator is an operator
 
         let res = operate(operator, num1, num2);
@@ -36,23 +51,16 @@ function handleInput(value){
 
         res = handleDecimals(res);
         arr.splice(0,3,res);
-        display.textContent = arr.join(" ");
-
-    } else if (value === ' AC '){
-        clear(); // will default to zero.
-    } else {
-        display.textContent += value;
-    }
+        display.textContent = arr.join(" "); */
 }
 
-function handleSyntax(arr){
-    let i = 1 ; 
-    const firstNumber = parseFloat(arr[0]);
-
-    while ( i < arr.length ){
-        
+function isOperator(value){
+    if (value === ' + '|| value === ' - ' || value === ' / '    || value === ' * ') {
+        return true;
     }
+    return false;
 }
+
 function handleDecimals(num){
     if (num % 1 === 0) return num;
 
@@ -105,5 +113,6 @@ function divide(num1, num2){
 }
 
 function clear(){
-    display.textContent = 0;
+    inputArr = [0];
+    display.textContent = inputArr;
 }
