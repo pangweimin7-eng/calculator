@@ -4,7 +4,7 @@
 // TODO:    #3 - Evaluate the entire expression all at once. Tailing operators are ignored;
 const display = document.querySelector('#display');
 const buttons = document.querySelector('#buttons');
-let inputArr = [];
+let inputArr = [0];
 
 buttons.addEventListener('click', (e) => {
     if ( e.target.tagName !== `BUTTON`) return;
@@ -18,7 +18,6 @@ function updateDisplay(){
 }
 
 function handleInput(value){
-
     if (isOperator(value)) {
         if (isOperator(inputArr[inputArr.length - 1])) inputArr.pop(); 
         inputArr.push(value);
@@ -27,6 +26,7 @@ function handleInput(value){
     } else if (value === ' AC '){
         clear();
     } else {
+        if (inputArr.length === 1 && isZero(inputArr[0])) inputArr.pop();
         inputArr.push(value);
     }
     console.log(inputArr);
@@ -55,10 +55,12 @@ function handleInput(value){
 }
 
 function isOperator(value){
-    if (value === ' + '|| value === ' - ' || value === ' / '    || value === ' * ') {
-        return true;
-    }
+    if (value === ' + '|| value === ' - ' || value === ' / '    || value === ' * ')  return true;
     return false;
+}
+
+function isZero(value){
+    return (value === 0) ? true : false;
 }
 
 function handleDecimals(num){
@@ -114,5 +116,4 @@ function divide(num1, num2){
 
 function clear(){
     inputArr = [0];
-    display.textContent = inputArr;
 }
