@@ -4,7 +4,7 @@
 // TODO:    #3 - Evaluate the entire expression all at once. Tailing operators are ignored;
 const display = document.querySelector('#display');
 const buttons = document.querySelector('#buttons');
-let inputArr = [0];
+let inputArr = ["0"];
 
 buttons.addEventListener('click', (e) => {
     if ( e.target.tagName !== `BUTTON`) return;
@@ -19,16 +19,26 @@ function updateDisplay(){
 
 function handleInput(value){
     if (isOperator(value)) {
-        if (isOperator(inputArr[inputArr.length - 1])) inputArr.pop(); 
+        if (isOperator(inputArr[inputArr.length - 1])) inputArr.pop(); // does not allow consecutive operators
         inputArr.push(value);
     } else if (value === ' = ') {
         operate()
     } else if (value === ' AC '){
         clear();
-    } else {
+    } else if (isZero(value)){
+        // 1. 00 -> 0
+        // 2. 0010 -> 10
+        // 3. 100 -> 100
+        if (isOperator(inputArr[inputArr.length - 1])) return;
+        if (inputArr[0] === "0" && inputArr.length === 1) return;
+        inputArr.push(value);
+
+    } else { // numbers aside zero
         if (inputArr.length === 1 && isZero(inputArr[0])) inputArr.pop();
         inputArr.push(value);
     }
+
+
     console.log(inputArr);
 
     updateDisplay();
@@ -43,15 +53,7 @@ function handleInput(value){
         // ? Maybe initialise var res outside. and check on res: 
         // - if it has a value, then if the digits is pressed, clear it. 
         // - else if is an operator, continue as normal.
-
-        if (Number.isNaN(res)) {
-            display.textContent = "ERROR";
-            return;
-        }
-
-        res = handleDecimals(res);
-        arr.splice(0,3,res);
-        display.textContent = arr.join(" "); */
+*/
 }
 
 function isOperator(value){
@@ -60,7 +62,7 @@ function isOperator(value){
 }
 
 function isZero(value){
-    return (value === 0) ? true : false;
+    return (value === "0") ? true : false;
 }
 
 function handleDecimals(num){
@@ -115,5 +117,5 @@ function divide(num1, num2){
 }
 
 function clear(){
-    inputArr = [0];
+    inputArr = ["0"];
 }
