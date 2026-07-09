@@ -1,7 +1,7 @@
 
 // TODO:    #1 - Only runs an operation when supplied with two numbers and an operator by the user
 // TODO:    #2 - When result is displayed, pressing a new digit should clear the result and start a new calculation
-
+// TODO:    #3 - Evaluate the entire expression all at once. Tailing operators are ignored;
 const display = document.querySelector('#display');
 const buttons = document.querySelector('#buttons');
 
@@ -19,9 +19,12 @@ function handleInput(value){
         let num1 = arr[0];
         let num2 = arr[2];
         let operator = arr[1];
+
         // ? Maybe a function here to check for Todo #1
         // implementation: check if operator is an operator
+
         let res = operate(operator, num1, num2);
+
         // ? Maybe initialise var res outside. and check on res: 
         // - if it has a value, then if the digits is pressed, clear it. 
         // - else if is an operator, continue as normal.
@@ -36,12 +39,20 @@ function handleInput(value){
         display.textContent = arr.join(" ");
 
     } else if (value === ' AC '){
-        clear();
+        clear(); // will default to zero.
     } else {
         display.textContent += value;
     }
 }
 
+function handleSyntax(arr){
+    let i = 1 ; 
+    const firstNumber = parseFloat(arr[0]);
+
+    while ( i < arr.length ){
+        
+    }
+}
 function handleDecimals(num){
     if (num % 1 === 0) return num;
 
@@ -94,5 +105,5 @@ function divide(num1, num2){
 }
 
 function clear(){
-    display.textContent = "";
+    display.textContent = 0;
 }
