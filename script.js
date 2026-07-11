@@ -4,6 +4,7 @@
 const display = document.querySelector('#display');
 const buttons = document.querySelector('#buttons');
 let inputArr = ["0"];
+let awaiting_clear = false;
 
 buttons.addEventListener('click', (e) => {
     if ( e.target.tagName !== `BUTTON`) return;
@@ -18,13 +19,14 @@ function updateDisplay(){
 
 function handleInput(value){
     if (isNaN(value) && value !== "=" && value !== 'C') {
+        awaiting_clear = false;
         if (isNaN(inputArr[inputArr.length - 1])) inputArr.pop(); // does not allow consecutive operators
         inputArr.push(value);
 
     } else if (value === '=') {
+        awaiting_clear = true;
         inputArr = convertToPostFix(inputArr); 
         inputArr = calculate(inputArr);
-
 
     } else if (value === 'C'){
         clear();
@@ -38,6 +40,10 @@ function handleInput(value){
         inputArr.push(value);
 
     } else { // numbers aside zero
+        if (awaiting_clear) {
+            clear(); 
+            awaiting_clear = false;
+        }
         if (inputArr.length === 1 && isZero(inputArr[0])) inputArr.pop();
         inputArr.push(value);
     }
