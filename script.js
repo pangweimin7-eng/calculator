@@ -166,9 +166,9 @@ function calculate(arr){
         } else {
             let val1 = stack.pop();
             let val2 = stack.pop();
-            console.log(val1);
-            console.log(val2);
-            stack.push(operate(token, val2, val1));
+            let res = operate(token, val2, val1);
+            let clean_res = handleDecimals(res);
+            stack.push(clean_res);
         }
         console.log(stack);
     }
