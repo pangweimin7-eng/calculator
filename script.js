@@ -1,7 +1,6 @@
 
 
 // TODO:    #2 - When result is displayed, pressing a new digit should clear the result and start a new calculation
-// TODO:    #3 - Evaluate the entire expression all at once. Tailing operators are ignored;
 const display = document.querySelector('#display');
 const buttons = document.querySelector('#buttons');
 let inputArr = ["0"];
@@ -24,9 +23,7 @@ function handleInput(value){
 
     } else if (value === '=') {
         inputArr = convertToPostFix(inputArr); 
-        console.log(inputArr);
         inputArr = calculate(inputArr);
-        console.log(inputArr);
 
 
     } else if (value === 'C'){
@@ -111,32 +108,46 @@ function convertToPostFix(arr){
     for (let item of arr){
         if (!isNaN(item)){
             currentNum += item;
+            console.log(`currentNum: ${currentNum} | tokens: ${tokens}`);
         } else {
             if (currentNum) {tokens.push(currentNum); currentNum = '';}
             tokens.push(item);
+            console.log(`currentNum: ${currentNum} | tokens: ${tokens}`);
         }
     }
     if (currentNum) tokens.push(currentNum);
 
+    console.log(`tokens: ${tokens}`);
     let stack = [];
     let res = [];
-   
-    
-    for (let i = 0 ; i < arr.length ; i++){
-        let c = arr[i];
+    console.log(`stack.length: ${stack.length}`);
+    for (let i = 0 ; i < tokens.length ; i++){
+        let c = tokens[i];
 
         if (!isNaN(c)){
             res.push(c);
+            console.log(`${c} is pushed into res.`)
         } else {
             while (stack.length > 0 && 
                    prec(stack[stack.length - 1]) >= prec(c)){
+                    console.log(`${stack[stack.length - 1]} is pushed into res.`)
                     res.push(stack.pop());
+                    
             }
             stack.push(c);
+            console.log(`stack: ${stack}`);
+            
         }
+        console.log(`res: ${res} | stack: ${stack}`);
     }
 
-    while (stack.length > 0) res.push(stack.pop()); 
+
+    while (stack.length > 0) {
+        console.log(`before: stack.length: ${stack.length}`);
+        res.push(stack.pop()); 
+        console.log(`after: stack.length: ${stack.length}`);
+    }
+    
     return res;
 }
 
@@ -148,15 +159,18 @@ function prec(c){
 
 function calculate(arr){
     let stack = [];
+    console.log(arr);
     for (let token of arr){
         if (!isNaN(token)){
             stack.push(parseFloat(token));
         } else {
             let val1 = stack.pop();
             let val2 = stack.pop();
-
+            console.log(val1);
+            console.log(val2);
             stack.push(operate(token, val2, val1));
         }
+        console.log(stack);
     }
     return stack;
 
