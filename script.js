@@ -18,37 +18,37 @@ function updateDisplay(){
 }
 
 function handleInput(value){
-    if (isNaN(value) && value !== "=" && value !== 'C') {
-        awaiting_clear = false;
-        if (isNaN(inputArr[inputArr.length - 1])) inputArr.pop(); // does not allow consecutive operators
-        inputArr.push(value);
-
-    } else if (value === '=') {
+    if (value === '=') {
         awaiting_clear = true;
-        inputArr = convertToPostFix(inputArr); 
+        inputArr = convertToPostFix(inputArr);
         inputArr = calculate(inputArr);
+        updateDisplay();
+        return;
 
     } else if (value === 'C'){
         clear();
-
-    } else if (isZero(value)){
-        // 1. 00 -> 0
-        // 2. 0010 -> 10
-        // 3. 100 -> 100
-        if (isNaN(inputArr[inputArr.length - 1])) return;
-        if (inputArr[0] === "0" && inputArr.length === 1) return;
-        inputArr.push(value);
-
-    } else { // numbers aside zero
-        if (awaiting_clear) {
-            clear(); 
-            awaiting_clear = false;
-        }
-        if (inputArr.length === 1 && isZero(inputArr[0])) inputArr.pop();
-        inputArr.push(value);
+        updateDisplay();
+        return;
     }
 
+    // all remaining branches end with a push
+    if (isNaN(value)){
+        awaiting_clear = false;
+        if (isNaN(inputArr[inputArr.length - 1])) inputArr.pop(); // no consecutive operators
+
+    } else if (isZero(value)){
+        if (isNaN(inputArr[inputArr.length - 1])) return; // no zero after operator
+        if (inputArr[0] === "0" && inputArr.length === 1) return; // no leading zero
+
+    } else { // non-zero numbers
+        if (awaiting_clear) { clear(); awaiting_clear = false;}
+        if (inputArr.length === 1 && isZero(inputArr[0])) inputArr.pop(); // replace leading zero 
+    }
+
+    inputArr.push(value);
     updateDisplay();
+    
+   
 }
 
 function isZero(value){
