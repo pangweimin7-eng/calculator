@@ -1,0 +1,22 @@
+body {
+    text-align: center;
+    padding: 100px
+}
+
+#calculator {
+    border: solid 2px black;
+    padding: 20px 10px;
+    width: 350px;
+    height: 450px;
+    margin: 0 auto;
+
+}
+
+#calculator #display {
+    text-align: right;
+
+    border: solid 1px black;
+    margin-bottom: 6px;
+    padding: 20px 10px;
+}
+
