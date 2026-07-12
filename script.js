@@ -1,6 +1,3 @@
-
-
-// TODO:    #2 - When result is displayed, pressing a new digit should clear the result and start a new calculation
 const display = document.querySelector('#display');
 const buttons = document.querySelector('#buttons');
 let inputArr = ["0"];
