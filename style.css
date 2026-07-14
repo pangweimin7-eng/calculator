@@ -7,7 +7,7 @@ body {
     border: solid 2px black;
     padding: 20px 10px;
     width: 350px;
-    height: 450px;
+    height: 530px;
     margin: 0 auto;
 
 }
@@ -29,5 +29,34 @@ button {
     margin-bottom: 8px;
     background-color: transparent;
     border: black 1px solid;
+}
 
+#R1 {
+    display: flex;
+    justify-content: space-between;
+    padding: 1px 9px;
+}
+
+#R2 {
+    display: flex;
+    justify-content: space-between;
+    padding: 1px 9px;
+}
+
+#R3 {
+    display: flex;
+    justify-content: space-between;
+    padding: 1px 9px;
+}
+
+#R4 {
+    display: flex;
+    justify-content: space-between;
+    padding: 1px 9px;
+}
+
+#R5 {
+    display: flex;
+    justify-content: space-between;
+    padding: 1px 9px;
 }
