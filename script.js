@@ -15,7 +15,7 @@ buttons.addEventListener('click', (e) => {
         e.target.classList.remove('click-drop-effect');
     }, { once: true });
 
-    const value = e.target.textContent;
+    const value = e.target.getAttribute('data-value');
     handleInput(value);
 })
 

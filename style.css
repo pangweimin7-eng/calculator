@@ -21,7 +21,7 @@ body {
     padding: 20px 10px;
     margin: 0 auto;
     width: 350px;
-    height: 530px;
+    height: 550px;
 
     background-color: var(--calc-body);
 
@@ -34,7 +34,7 @@ body {
     padding: 20px 10px;
     margin-left: 5px;
     margin-right: 5px;
-    font-size: 36px;
+    font-size: 46px;
     font-family: "VT323", monospace;
 
     background-color: var(--display-bg);
@@ -43,8 +43,8 @@ body {
 
 #buttons {
     margin: 20px 0px;
-   
 }
+
 button {
     height: 80px;
     width: 80px;
@@ -56,6 +56,11 @@ button {
     color: var(--display-text);
 
     cursor: pointer;
+}
+button:hover {
+
+    transition: filter 250ms;
+    filter: brightness(105%);
 }
 
 .number {
