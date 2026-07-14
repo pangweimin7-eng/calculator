@@ -14,9 +14,20 @@ body {
 
 #calculator #display {
     text-align: right;
-
     border: solid 1px black;
     margin-bottom: 6px;
     padding: 20px 10px;
 }
 
+#buttons {
+    margin: 20px 0px;
+   
+}
+button {
+    height: 80px;
+    width: 80px;
+    margin-bottom: 8px;
+    background-color: transparent;
+    border: black 1px solid;
+
+}
