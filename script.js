@@ -10,6 +10,11 @@ let awaiting_clear = false;
 buttons.addEventListener('click', (e) => {
     if ( e.target.tagName !== `BUTTON`) return;
 
+    e.target.classList.add('click-drop-effect');
+    e.target.addEventListener('animationend', () => {
+        e.target.classList.remove('click-drop-effect');
+    }, { once: true });
+
     const value = e.target.textContent;
     handleInput(value);
 })
