@@ -1,3 +1,14 @@
+:root {
+    --calc-body: #2C1F1A;
+    --btn-number: #E8DCC8;
+    --btn-operator: #C4A882;
+    --btn-plus: #6B4C3B;
+    --btn-equals: #3D2518;
+    --btn-clear: #E85D20;
+    --display-bg: #D4DDD0;
+    --display-text: #1A1A1A;
+}
+
 body {
     text-align: center;
     padding: 100px
@@ -17,6 +28,8 @@ body {
     border: solid 1px black;
     margin-bottom: 6px;
     padding: 20px 10px;
+    margin-left: 5px;
+    margin-right: 5px;
 }
 
 #buttons {
@@ -29,6 +42,11 @@ button {
     margin-bottom: 8px;
     background-color: transparent;
     border: black 1px solid;
+}
+
+/* makes zero button twice as long */
+#zero { 
+    width: 164px;
 }
 
 .row {

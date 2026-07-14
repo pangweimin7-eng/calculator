@@ -1,3 +1,7 @@
+// TODO: Make decimal point as an input work. 
+//  - add decimal point logic in infixToPostfix() 
+
+
 const display = document.querySelector('#display');
 const buttons = document.querySelector('#buttons');
 let inputArr = ["0"];
