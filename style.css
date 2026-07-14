@@ -17,9 +17,11 @@ body {
 #calculator {
     border: solid 2px black;
     padding: 20px 10px;
+    margin: 0 auto;
     width: 350px;
     height: 530px;
-    margin: 0 auto;
+
+    background-color: var(--calc-body);
 
 }
 
@@ -30,6 +32,10 @@ body {
     padding: 20px 10px;
     margin-left: 5px;
     margin-right: 5px;
+    font-size: 24px;
+
+    background-color: var(--display-bg);
+    color: var(--display-text);
 }
 
 #buttons {
@@ -40,9 +46,23 @@ button {
     height: 80px;
     width: 80px;
     margin-bottom: 8px;
-    background-color: transparent;
     border: black 1px solid;
+    font-size: 14px;
+    color: var(--display-text);
 }
+
+.number {
+    background-color: var(--btn-number);
+}
+
+.operator {
+    background-color: var(--btn-operator);
+}
+
+#clear {
+    background-color: var(--btn-clear);
+}
+
 
 /* makes zero button twice as long */
 #zero { 
