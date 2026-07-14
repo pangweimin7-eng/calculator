@@ -1,5 +1,7 @@
+@import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
+
 :root {
-    --calc-body: #2C1F1A;
+    --calc-body: #3c2b24;
     --btn-number: #E8DCC8;
     --btn-operator: #C4A882;
     --btn-plus: #6B4C3B;
@@ -32,7 +34,8 @@ body {
     padding: 20px 10px;
     margin-left: 5px;
     margin-right: 5px;
-    font-size: 24px;
+    font-size: 36px;
+    font-family: "VT323", monospace;
 
     background-color: var(--display-bg);
     color: var(--display-text);
@@ -47,7 +50,8 @@ button {
     width: 80px;
     margin-bottom: 8px;
     border: black 1px solid;
-    font-size: 14px;
+    font-size: 24px;
+    font-family: "VT323", monospace;
     color: var(--display-text);
 }
 
