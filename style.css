@@ -31,32 +31,9 @@ button {
     border: black 1px solid;
 }
 
-#R1 {
+.row {
     display: flex;
     justify-content: space-between;
     padding: 1px 9px;
 }
 
-#R2 {
-    display: flex;
-    justify-content: space-between;
-    padding: 1px 9px;
-}
-
-#R3 {
-    display: flex;
-    justify-content: space-between;
-    padding: 1px 9px;
-}
-
-#R4 {
-    display: flex;
-    justify-content: space-between;
-    padding: 1px 9px;
-}
-
-#R5 {
-    display: flex;
-    justify-content: space-between;
-    padding: 1px 9px;
-}
