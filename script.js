@@ -8,12 +8,13 @@ let inputArr = ["0"];
 let awaiting_clear = false;
 
 buttons.addEventListener('click', (e) => {
-    if ( e.target.tagName !== `BUTTON`) return;
+    const button = e.target.closest("button");
+    if (!button) return;
 
-    e.target.classList.add('click-drop-effect');
-    e.target.addEventListener('animationend', () => {
-        e.target.classList.remove('click-drop-effect');
-    }, { once: true });
+    // e.target.classList.add('click-drop-effect');
+    // e.target.addEventListener('animationend', () => {
+    //     e.target.classList.remove('click-drop-effect');
+    // }, { once: true });
 
     const value = e.target.getAttribute('data-value');
     handleInput(value);
