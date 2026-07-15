@@ -2,12 +2,14 @@
 
 :root {
     --calc-body: #3c2b24;
+    --calc-border: #281d18;
     --btn-number: #E8DCC8;
     --btn-operator: #C4A882;
     --btn-plus: #6B4C3B;
     --btn-equals: #3D2518;
     --btn-clear: #E85D20;
     --display-bg: #D4DDD0;
+    --display-border: #d4ddd0cb;
     --display-text: #1A1A1A;
 }
 
@@ -15,16 +17,20 @@ body {
     text-align: center;
     padding: 100px
 }
-
-#calculator {
-    border: solid 2px black;
-    padding: 20px 10px;
+#outer-border {
     margin: 0 auto;
+    width: 370px;
+    padding: 4px;
+    border-radius: 8px;
+    border: solid 13px var(--calc-border);
+    background-color: var(--calc-border);
+}
+#calculator {
+    padding: 20px 10px;
     width: 350px;
     height: 550px;
-
+    border-radius: 6px;
     background-color: var(--calc-body);
-
 }
 
 #calculator #display {
@@ -35,9 +41,11 @@ body {
     margin-left: 5px;
     margin-right: 5px;
     font-size: 46px;
+    border-radius: 4px;
     font-family: "VT323", monospace;
 
     background-color: var(--display-bg);
+
     color: var(--display-text);
 }
 
@@ -49,7 +57,8 @@ button {
     height: 80px;
     width: 80px;
     margin-bottom: 8px;
-    border: black 1px solid;
+    border-radius: 4px;
+    border: transparent;
 
     font-size: 24px;
     font-family: "VT323", monospace;
