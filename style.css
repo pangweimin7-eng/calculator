@@ -15,7 +15,8 @@
 
 body {
     text-align: center;
-    padding: 100px
+    padding: 100px;
+    background-color: beige; 
 }
 #outer-border {
     margin: 0 auto;

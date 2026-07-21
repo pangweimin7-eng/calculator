@@ -1,6 +1,3 @@
-// TODO: Make decimal point as an input work. 
-//  - add decimal point logic in infixToPostfix() 
-
 // const clickSound = new Audio('sound/button-click-sound.mp3');
 const display = document.querySelector('#display');
 const buttons = document.querySelector('#buttons');
@@ -9,17 +6,18 @@ let awaiting_clear = false;
 
 buttons.addEventListener('click', (e) => {
     const button = e.target.closest("button");
-    if (!button) return;
-
+    const value = e.target.getAttribute('data-value');
+    
+    if (!button || value === null) return;
     // clickSound.currentTime = 0 ; 
     // clickSound.play()
 
-    const value = e.target.getAttribute('data-value');
     handleInput(value);
 })
 
 function updateDisplay(){
     display.textContent = inputArr.join('');
+    if (inputArr[0] === undefined) display.textContent = "ERROR";
 }
 
 function handleInput(value){
