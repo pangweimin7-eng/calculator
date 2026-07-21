@@ -1,7 +1,7 @@
 // TODO: Make decimal point as an input work. 
 //  - add decimal point logic in infixToPostfix() 
 
-
+// const clickSound = new Audio('sound/button-click-sound.mp3');
 const display = document.querySelector('#display');
 const buttons = document.querySelector('#buttons');
 let inputArr = ["0"];
@@ -11,10 +11,8 @@ buttons.addEventListener('click', (e) => {
     const button = e.target.closest("button");
     if (!button) return;
 
-    // e.target.classList.add('click-drop-effect');
-    // e.target.addEventListener('animationend', () => {
-    //     e.target.classList.remove('click-drop-effect');
-    // }, { once: true });
+    // clickSound.currentTime = 0 ; 
+    // clickSound.play()
 
     const value = e.target.getAttribute('data-value');
     handleInput(value);
@@ -39,7 +37,8 @@ function handleInput(value){
     }
 
     // all remaining branches end with a push
-    if (isNaN(value)){
+  
+    if (isNaN(value) && value != "."){
         awaiting_clear = false;
         if (isNaN(inputArr[inputArr.length - 1])) inputArr.pop(); // no consecutive operators
 
@@ -117,11 +116,19 @@ function clear(){
 function convertToPostFix(arr){
     let tokens = [];
     let currentNum = '';
+    console.log(arr);
 
     for (let item of arr){
-        if (!isNaN(item)){
+        if (item == ".") {
+            if (isNaN(currentNum.at(-1)) || currentNum.at(-1) === undefined){
+                currentNum += 0
+            }
+            currentNum += item;
+
+        } else if (!isNaN(item)){
             currentNum += item;
             console.log(`currentNum: ${currentNum} | tokens: ${tokens}`);
+
         } else {
             if (currentNum) {tokens.push(currentNum); currentNum = '';}
             tokens.push(item);
@@ -133,6 +140,7 @@ function convertToPostFix(arr){
     console.log(`tokens: ${tokens}`);
     let stack = [];
     let res = [];
+
     console.log(`stack.length: ${stack.length}`);
     for (let i = 0 ; i < tokens.length ; i++){
         let c = tokens[i];
@@ -141,11 +149,9 @@ function convertToPostFix(arr){
             res.push(c);
             console.log(`${c} is pushed into res.`)
         } else {
-            while (stack.length > 0 && 
-                   prec(stack[stack.length - 1]) >= prec(c)){
-                    console.log(`${stack[stack.length - 1]} is pushed into res.`)
-                    res.push(stack.pop());
-                    
+            while (stack.length > 0 && prec(stack[stack.length - 1]) >= prec(c)){
+                console.log(`${stack[stack.length - 1]} is pushed into res.`)
+                res.push(stack.pop()); 
             }
             stack.push(c);
             console.log(`stack: ${stack}`);
